@@ -3,7 +3,7 @@
 import { Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-/** Flips between light and dark, remembers the choice, and starts from the visitor's system setting. */
+/** Flips between light and dark, remembers the choice, and defaults to light. */
 export function ThemeToggle() {
   const [dark, setDark] = useState<boolean | null>(null);
 

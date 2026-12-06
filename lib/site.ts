@@ -10,7 +10,7 @@ export const SITE = {
   // TODO: your real domain.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://auralab.lk",
   // TODO: WhatsApp number in international format, digits only (e.g. 94771234567).
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "94770000000",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "94774421887",
   supportEmail: "mathaurasl@gmail.com", // from the app's src/config/brand.ts
   // TODO: Play Store link once published.
   playStoreUrl: process.env.NEXT_PUBLIC_PLAY_STORE_URL ?? "",
