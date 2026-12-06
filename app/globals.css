@@ -1,0 +1,164 @@
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource/wix-madefor-display/600.css';
+@import '@fontsource/wix-madefor-display/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AuraLab light palette, copied from the app's src/theme/tokens.ts (docs/design-system.md). */
+:root {
+  --gray-1: 252 253 254;
+  --gray-2: 248 250 252;
+  --gray-3: 241 245 249;
+  --gray-4: 233 238 245;
+  --gray-5: 226 232 240;
+  --gray-6: 226 232 240;
+  --gray-7: 203 213 225;
+  --gray-8: 148 163 184;
+  --gray-9: 100 116 139;
+  --gray-10: 85 101 124;
+  --gray-11: 71 85 105;
+  --gray-12: 15 23 42;
+  --accent-1: 252 253 255;
+  --accent-2: 245 249 255;
+  --accent-3: 239 246 255;
+  --accent-4: 227 239 255;
+  --accent-5: 219 234 254;
+  --accent-6: 191 219 254;
+  --accent-7: 147 197 253;
+  --accent-8: 96 165 250;
+  --accent-9: 29 78 216;
+  --accent-10: 30 64 175;
+  --accent-11: 29 78 216;
+  --accent-12: 30 58 138;
+  --green-1: 251 254 252;
+  --green-2: 240 253 244;
+  --green-3: 220 252 231;
+  --green-4: 203 248 218;
+  --green-5: 187 247 208;
+  --green-6: 166 239 192;
+  --green-7: 134 239 172;
+  --green-8: 74 222 128;
+  --green-9: 21 128 61;
+  --green-10: 22 101 52;
+  --green-11: 20 83 45;
+  --green-12: 5 46 22;
+  --amber-1: 255 253 247;
+  --amber-2: 255 251 235;
+  --amber-3: 254 243 199;
+  --amber-4: 253 236 174;
+  --amber-5: 253 230 138;
+  --amber-6: 252 211 77;
+  --amber-7: 251 191 36;
+  --amber-8: 245 158 11;
+  --amber-9: 180 83 9;
+  --amber-10: 146 64 14;
+  --amber-11: 120 53 15;
+  --amber-12: 69 26 3;
+  --red-1: 255 251 251;
+  --red-2: 254 242 242;
+  --red-3: 254 226 226;
+  --red-4: 253 213 213;
+  --red-5: 254 202 202;
+  --red-6: 252 180 180;
+  --red-7: 252 165 165;
+  --red-8: 248 113 113;
+  --red-9: 220 38 38;
+  --red-10: 185 28 28;
+  --red-11: 153 27 27;
+  --red-12: 69 10 10;
+  --accent-contrast: 255 255 255;
+  --surface: 255 255 255;
+  --navy: 15 23 42;
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-heading: 'Wix Madefor Display', 'Instrument Sans Variable', sans-serif;
+}
+
+/* Dark palette: same scale names, inverted, so every gray-N / accent-N class works unchanged.
+   Active when <html> has the "dark" class (set by the inline script in layout.tsx and ThemeToggle). */
+.dark {
+  color-scheme: dark;
+  --surface: 13 19 30;
+  --navy: 6 10 18;
+  --gray-1: 10 14 23;
+  --gray-2: 18 25 38;
+  --gray-3: 24 33 50;
+  --gray-4: 30 41 60;
+  --gray-5: 38 50 72;
+  --gray-6: 48 62 86;
+  --gray-7: 66 82 108;
+  --gray-8: 100 116 139;
+  --gray-9: 138 152 172;
+  --gray-10: 165 177 195;
+  --gray-11: 190 200 215;
+  --gray-12: 241 245 249;
+  --accent-1: 10 16 30;
+  --accent-2: 13 22 42;
+  --accent-3: 17 30 60;
+  --accent-4: 21 40 82;
+  --accent-5: 26 50 100;
+  --accent-6: 36 66 128;
+  --accent-7: 52 90 168;
+  --accent-8: 74 122 214;
+  --accent-9: 59 110 235;
+  --accent-10: 96 140 245;
+  --accent-11: 147 185 253;
+  --accent-12: 219 234 254;
+  --green-1: 8 20 14;
+  --green-2: 10 26 18;
+  --green-3: 14 40 26;
+  --green-4: 18 52 33;
+  --green-5: 22 63 40;
+  --green-6: 28 78 50;
+  --green-7: 36 100 63;
+  --green-8: 52 140 85;
+  --green-9: 74 222 128;
+  --green-10: 110 231 154;
+  --green-11: 134 239 172;
+  --green-12: 220 252 231;
+  --amber-1: 24 17 5;
+  --amber-2: 33 23 6;
+  --amber-3: 52 36 8;
+  --amber-4: 72 49 10;
+  --amber-5: 92 62 12;
+  --amber-6: 120 80 14;
+  --amber-7: 161 98 7;
+  --amber-8: 217 119 6;
+  --amber-9: 251 191 36;
+  --amber-10: 252 211 77;
+  --amber-11: 253 230 138;
+  --amber-12: 254 243 199;
+  --red-1: 27 11 11;
+  --red-2: 38 14 14;
+  --red-3: 60 18 18;
+  --red-4: 80 22 22;
+  --red-5: 100 26 26;
+  --red-6: 127 29 29;
+  --red-7: 153 27 27;
+  --red-8: 220 38 38;
+  --red-9: 248 113 113;
+  --red-10: 252 165 165;
+  --red-11: 254 202 202;
+  --red-12: 254 226 226;
+  --accent-contrast: 255 255 255;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-surface font-sans text-gray-12 antialiased; }
+  h1, h2, h3 { @apply font-heading tracking-tight text-gray-12; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-accent-9; }
+  ::selection { @apply bg-accent-5; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .btn { @apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold tracking-[0.1px] transition active:scale-[0.98] disabled:opacity-50; }
+  .btn-solid { @apply btn bg-accent-9 text-accent-contrast hover:bg-accent-10; }
+  .btn-soft { @apply btn bg-accent-3 text-accent-11 hover:bg-accent-4; }
+  .btn-outline { @apply btn border border-gray-6 bg-surface text-gray-12 hover:bg-gray-2; }
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full bg-accent-3 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-11; }
+  .field { @apply h-12 w-full rounded-md border border-gray-6 bg-gray-2 px-4 text-[15px] text-gray-12 placeholder:text-gray-9 outline-none transition focus:border-accent-9 focus:bg-surface; }
+}
