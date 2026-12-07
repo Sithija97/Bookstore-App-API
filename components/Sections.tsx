@@ -346,7 +346,7 @@ export function MoreFeatures() {
 const STEPS = [
   {
     t: "Pick a plan",
-    d: "Tell us your name, Google email, A/L year and stream. Choose Free, Standard or Premium.",
+    d: "Tell us your name, Google email, A/L year and stream. Choose Free or Standard.",
   },
   {
     t: "Pay by bank transfer",

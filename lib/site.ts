@@ -35,8 +35,12 @@ export interface Plan {
   id: PlanId;
   name: string;
   blurb: string;
-  /** LKR per month. TODO: prices were not researched. These are placeholders. */
+  /** LKR per month: what the student actually pays. */
   priceLkr: number;
+  /** Regular price in LKR. When set and higher than priceLkr, it is shown struck through next to the launch price. */
+  listPriceLkr?: number;
+  /** Short line under the price, e.g. who the launch price is for. */
+  offerNote?: string;
   popular?: boolean;
   features: Feature[];
 }
@@ -62,6 +66,8 @@ export const PLANS: Plan[] = [
     name: "Standard",
     blurb: "Practise without limits.",
     priceLkr: 490,
+    listPriceLkr: 600,
+    offerNote: "Launch price for the first 500 students",
     popular: true,
     features: [
       { text: "Everything in Free" },
@@ -72,26 +78,27 @@ export const PLANS: Plan[] = [
       { text: "Unit-wise practice and mark-by-question", soon: true },
     ],
   },
-  {
-    id: "premium",
-    name: "Premium",
-    blurb: "Personal feedback from your tutors.",
-    priceLkr: 790,
-    features: [
-      { text: "Everything in Standard" },
-      {
-        text: "Worked solutions for structured and essay questions",
-        soon: true,
-      },
-      { text: "Weak-topic report and error log", soon: true },
-      { text: "Revision plan built from your exam date", soon: true },
-      {
-        text: "Tutor marking of your answer script (monthly quota)",
-        soon: true,
-      },
-      { text: "Offline video lessons", soon: true },
-    ],
-  },
+  // Premium is hidden until its features are ready to deliver. Uncomment to bring it back.
+  // {
+  //   id: "premium",
+  //   name: "Premium",
+  //   blurb: "Personal feedback from your tutors.",
+  //   priceLkr: 790,
+  //   features: [
+  //     { text: "Everything in Standard" },
+  //     {
+  //       text: "Worked solutions for structured and essay questions",
+  //       soon: true,
+  //     },
+  //     { text: "Weak-topic report and error log", soon: true },
+  //     { text: "Revision plan built from your exam date", soon: true },
+  //     {
+  //       text: "Tutor marking of your answer script (monthly quota)",
+  //       soon: true,
+  //     },
+  //     { text: "Offline video lessons", soon: true },
+  //   ],
+  // },
 ];
 
 export interface Stream {

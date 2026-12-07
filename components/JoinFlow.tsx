@@ -13,7 +13,7 @@ export function JoinFlow({ initialEmail, initialPlan }: { initialEmail: string; 
   const years = useMemo(() => examYears(), []);
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<Form>({ name: '', email: initialEmail, whatsapp: '', alYear: String(years[0]), stream: '', phone: 'android', website: '' });
-  const [plan, setPlan] = useState<PlanId>((['free', 'standard', 'premium'] as const).find((p) => p === initialPlan) ?? 'standard');
+  const [plan, setPlan] = useState<PlanId>(PLANS.find((p) => p.id === initialPlan)?.id ?? 'standard');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [ref, setRef] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -137,7 +137,7 @@ export function JoinFlow({ initialEmail, initialPlan }: { initialEmail: string; 
                   <span className="flex-1">
                     <span className="flex items-baseline justify-between gap-3">
                       <span className="text-lg font-bold">{p.name}{p.popular ? <span className="ml-2 rounded-full bg-accent-9 px-2 py-0.5 text-[11px] font-bold uppercase text-white">Popular</span> : null}</span>
-                      <span className="font-heading text-lg font-bold">{formatLkr(p.priceLkr)}{p.priceLkr > 0 ? <span className="text-sm font-normal text-gray-11"> /mo</span> : null}</span>
+                      <span className="font-heading text-lg font-bold">{p.listPriceLkr ? <span className="mr-2 text-sm font-normal text-gray-9 line-through"><span className="sr-only">Regular price </span>{formatLkr(p.listPriceLkr)}</span> : null}{formatLkr(p.priceLkr)}{p.priceLkr > 0 ? <span className="text-sm font-normal text-gray-11"> /mo</span> : null}</span>
                     </span>
                     <span className="mt-1 block text-[14px] text-gray-11">{p.blurb}</span>
                     <span className="mt-3 block space-y-1.5">
