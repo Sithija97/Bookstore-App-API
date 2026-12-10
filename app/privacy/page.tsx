@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LegalPage, List } from '@/components/Legal';
-import { SITE } from '@/lib/site';
+import { LEGAL_UPDATED, SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Privacy policy',
@@ -8,9 +8,11 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
 };
 
-// Draft written from what the site and app do today. Have it checked before launch, and update it
+// Draft written from what the site and app do today. Check each claim below (30-day deletion, 14-day
+// replies, tutor visibility, notification token, sign-up storage) against the real app, and update it
 // whenever you add a new service (analytics, card payments, crash reporting, a new database).
-const UPDATED = '7 December 2026';
+// Bump LEGAL_UPDATED in lib/site.ts on any edit.
+const UPDATED = LEGAL_UPDATED;
 
 const mail = <a href={`mailto:${SITE.supportEmail}`} className="text-accent-11 underline">{SITE.supportEmail}</a>;
 

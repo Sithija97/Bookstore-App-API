@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage, List } from '@/components/Legal';
-import { SITE } from '@/lib/site';
+import { LEGAL_UPDATED, SITE } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Terms of use',
@@ -9,9 +9,9 @@ export const metadata: Metadata = {
   alternates: { canonical: '/terms' },
 };
 
-// Draft written from how AuraLab works today. Confirm the refund rule (section 4) and have the whole
-// page checked before launch.
-const UPDATED = '7 December 2026';
+// Draft written from how the app works today. Confirm the refund rule (the 'refunds' section) and have
+// the whole page checked against the app's real behaviour. Bump LEGAL_UPDATED in lib/site.ts on any edit.
+const UPDATED = LEGAL_UPDATED;
 
 const mail = <a href={`mailto:${SITE.supportEmail}`} className="text-accent-11 underline">{SITE.supportEmail}</a>;
 
@@ -29,7 +29,7 @@ export default function Page() {
       sections={[
         {
           id: 'service',
-          title: 'What AuraLab is',
+          title: `What ${SITE.name} is`,
           body: (
             <>
               <p>{SITE.name} is a study app for A/L students in Sri Lanka. Tutors upload past papers, model papers, marking schemes, notes and practice questions, and you can read them, save them for offline use and practise with them.</p>
@@ -90,7 +90,7 @@ export default function Page() {
         },
         {
           id: 'use',
-          title: 'Using AuraLab fairly',
+          title: `Using ${SITE.name} fairly`,
           body: (
             <>
               <p>Please do not misuse the service. That includes trying to break into accounts or systems, interfering with how the app works, or using {SITE.name} for anything illegal.</p>

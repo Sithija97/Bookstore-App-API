@@ -26,6 +26,12 @@ export const SITE = {
     "We check your receipt and switch your plan on, usually within a day.",
 } as const;
 
+/**
+ * "Last updated" date shown on the Terms and Privacy pages. Change it whenever the text of either
+ * page changes, because both pages promise readers the date moves with the policy.
+ */
+export const LEGAL_UPDATED = "7 December 2026";
+
 export type PlanId = "free" | "standard" | "premium";
 export interface Feature {
   text: string;
